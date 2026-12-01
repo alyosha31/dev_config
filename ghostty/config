@@ -27,21 +27,29 @@ font-thicken = true
 
 # To switch pictures, swap which line is commented out, then reload the
 # config with Cmd+Shift+, (or open a new window).
-background-image = /Users/mg/dev_config/ghostty/backgrounds/midnight-highway-fast-vignette.png
-# background-image = /Users/mg/dev_config/ghostty/backgrounds/midnight-highway-fast.png
-# background-image = /Users/mg/dev_config/ghostty/backgrounds/midnight-highway-vignette.png
-# background-image = /Users/mg/dev_config/ghostty/backgrounds/midnight-highway.png
-# background-image = /Users/mg/dev_config/ghostty/backgrounds/rainy-drive-tokyo-vignette.png
-# background-image = /Users/mg/dev_config/ghostty/backgrounds/rainy-drive-tokyo.png
-# background-image = /Users/mg/dev_config/ghostty/backgrounds/night-drive-tokyo-vignette.png
-# background-image = /Users/mg/dev_config/ghostty/backgrounds/night-drive-tokyo.png
-# background-image = /Users/mg/dev_config/ghostty/backgrounds/midnight-drive-tokyo.png
-# background-image = /Users/mg/dev_config/ghostty/backgrounds/neon-moonlit-seaside.png
-# background-image = /Users/mg/dev_config/ghostty/backgrounds/moonlit-lake.png
-# background-image = /Users/mg/dev_config/ghostty/backgrounds/neon-night-city.png
-# background-image = /Users/mg/dev_config/ghostty/backgrounds/waterfront-night-retro.png
-# background-image = /Users/mg/dev_config/ghostty/backgrounds/bay-night-retro.png
-# background-image = /Users/mg/dev_config/ghostty/backgrounds/bay-night-purple.png
+background-image = ~/dev_config/ghostty/backgrounds/midnight-highway-fast-vignette.png
+# background-image = ~/dev_config/ghostty/backgrounds/midnight-highway-fast.png
+# background-image = ~/dev_config/ghostty/backgrounds/midnight-highway-vignette.png
+# background-image = ~/dev_config/ghostty/backgrounds/midnight-highway.png
+# background-image = ~/dev_config/ghostty/backgrounds/rainy-drive-tokyo-vignette.png
+# background-image = ~/dev_config/ghostty/backgrounds/rainy-drive-tokyo.png
+# background-image = ~/dev_config/ghostty/backgrounds/night-drive-tokyo-vignette.png
+# background-image = ~/dev_config/ghostty/backgrounds/night-drive-tokyo.png
+# background-image = ~/dev_config/ghostty/backgrounds/midnight-drive-tokyo.png
+# background-image = ~/dev_config/ghostty/backgrounds/neon-moonlit-seaside.png
+# background-image = ~/dev_config/ghostty/backgrounds/moonlit-lake.png
+# background-image = ~/dev_config/ghostty/backgrounds/neon-night-city.png
+# background-image = ~/dev_config/ghostty/backgrounds/waterfront-night-retro.png
+# background-image = ~/dev_config/ghostty/backgrounds/bay-night-retro.png
+# background-image = ~/dev_config/ghostty/backgrounds/bay-night-purple.png
+# background-image = ~/dev_config/ghostty/backgrounds/skyline-drive.png
+# background-image = ~/dev_config/ghostty/backgrounds/kame-house.png
+# background-image = ~/dev_config/ghostty/backgrounds/vending-rain-vignette.png
+# background-image = ~/dev_config/ghostty/backgrounds/vending-stop.png
+# background-image = ~/dev_config/ghostty/backgrounds/civic-bay.png
+# background-image = ~/dev_config/ghostty/backgrounds/civic-overlook.png
+# background-image = ~/dev_config/ghostty/backgrounds/neon-tokyo.png
+# background-image = ~/dev_config/ghostty/backgrounds/neon-tokyo-dim.png
 background-image-opacity = 0.15
 background-image-fit = cover
 
@@ -63,6 +71,9 @@ keybind = super+enter=new_split:auto
 keybind = ctrl+shift+enter=new_split:auto
 
 # GUI apps launched from Finder/Dock do not inherit Homebrew's shell PATH.
+# Ghostty does not expand $HOME or ~ in env values, so this names the office
+# Mac's home. Other Macs override it in ~/Library/Application Support/
+# com.mitchellh.ghostty/config.ghostty, which Ghostty loads after this file.
 env = PATH=/Users/mg/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
 env = EDITOR=nvim
 env = VISUAL=nvim
