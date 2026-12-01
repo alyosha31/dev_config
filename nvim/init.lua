@@ -24,29 +24,31 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-vim.api.nvim_create_user_command("Trouble", function()
-  local enabled = vim.b.diagnostics_enabled ~= false
-  vim.diagnostic.enable(not enabled, { bufnr = 0 })
-  vim.b.diagnostics_enabled = not enabled
-  vim.notify("Diagnostics " .. (not enabled and "enabled" or "hidden"))
-end, { desc = "Toggle diagnostics for the current buffer" })
-
--- Keep C/C++ diagnostics available without displaying visual noise.
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "*",
-  callback = function()
-    local quiet = vim.bo.filetype == "c" or vim.bo.filetype == "cpp"
-    if vim.b.diagnostics_enabled == nil then
-      vim.b.diagnostics_enabled = false
-      vim.diagnostic.enable(false, { bufnr = 0 })
-    end
-    vim.diagnostic.config({
-      virtual_text = quiet and false or true,
-      signs = quiet and false or true,
-      underline = quiet and false or true,
-    })
-  end,
+-- Diagnostics stay on but quiet: a small dot in the sign column, no inline
+-- text or underlines. gl shows the line's messages, [d / ]d step through them,
+-- <leader>fd lists the buffer's in Telescope, and <leader>td toggles the
+-- inline text for when you want it all on screen.
+vim.diagnostic.config({
+  virtual_text = false,
+  underline = false,
+  update_in_insert = false,
+  severity_sort = true,
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = "●",
+      [vim.diagnostic.severity.WARN] = "●",
+      [vim.diagnostic.severity.INFO] = "•",
+      [vim.diagnostic.severity.HINT] = "•",
+    },
+  },
+  float = { border = "rounded", source = "if_many" },
 })
+
+vim.keymap.set("n", "<leader>td", function()
+  local on = not vim.diagnostic.config().virtual_text
+  vim.diagnostic.config({ virtual_text = on })
+  vim.notify("Inline diagnostics " .. (on and "on" or "off"))
+end, { desc = "Toggle inline diagnostic text" })
 
 
 -- bootstrap lazy first
