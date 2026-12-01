@@ -36,6 +36,23 @@ vim.opt.cursorline = true
 -- "-- INSERT --" in the command line under the statusline.
 vim.opt.showmode = false
 vim.opt.clipboard = "unnamedplus"
+-- Over SSH (the VPS) there is no system clipboard to reach, so yanks go to the
+-- local terminal as OSC 52 instead. Locally, Neovim's own provider (pbcopy)
+-- already works.
+if vim.env.SSH_TTY then
+  vim.g.clipboard = {
+    name = "OSC 52",
+    copy = {
+      ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
+      ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+    },
+    -- Paste from nvim's own register; OSC 52 reads hang when the terminal doesn't reply.
+    paste = {
+      ["+"] = function() return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") } end,
+      ["*"] = function() return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") } end,
+    },
+  }
+end
 vim.opt.mouse = "a"
 vim.opt.swapfile = false
 vim.opt.backup = false
