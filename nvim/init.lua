@@ -24,13 +24,15 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Diagnostics stay on but quiet: a small dot in the sign column, no inline
--- text or underlines. gl shows the line's messages, [d / ]d step through them,
--- <leader>fd lists the buffer's in Telescope, and <leader>td toggles the
--- inline text for when you want it all on screen.
+-- Diagnostics: errors get a red squiggle and warnings a yellow one (colours
+-- from catppuccin's native_lsp integration), plus a dot in the sign column; no
+-- inline text. gl shows the line's messages, [d / ]d step through them.
+-- :Errors / <leader>de put every error in a quickfix list, :Diagnostics /
+-- <leader>dq errors and warnings, both with file and line. <leader>td toggles
+-- the inline text.
 vim.diagnostic.config({
   virtual_text = false,
-  underline = false,
+  underline = { severity = { min = vim.diagnostic.severity.WARN } },
   update_in_insert = false,
   severity_sort = true,
   signs = {
@@ -44,10 +46,36 @@ vim.diagnostic.config({
   float = { border = "rounded", source = "if_many" },
 })
 
+-- Every buffer's diagnostics at or above min_severity into the quickfix list.
+-- Language servers report on the files they've analysed: rust-analyzer the
+-- whole crate, most others only the files you have open.
+local function diagnostics_to_qf(min_severity, title)
+  vim.diagnostic.setqflist({
+    severity = { min = min_severity },
+    title = title,
+    open = false,
+  })
+  if #vim.fn.getqflist() == 0 then
+    vim.notify("No " .. title:lower())
+    vim.cmd("cclose")
+  else
+    vim.cmd("copen")
+  end
+end
+
+vim.api.nvim_create_user_command("Errors", function()
+  diagnostics_to_qf(vim.diagnostic.severity.ERROR, "Errors")
+end, { desc = "All errors to quickfix" })
+vim.api.nvim_create_user_command("Diagnostics", function()
+  diagnostics_to_qf(vim.diagnostic.severity.WARN, "Errors and warnings")
+end, { desc = "All errors and warnings to quickfix" })
+vim.keymap.set("n", "<leader>de", "<cmd>Errors<CR>", { desc = "Errors to quickfix" })
+vim.keymap.set("n", "<leader>dq", "<cmd>Diagnostics<CR>", { desc = "Errors and warnings to quickfix" })
+
 vim.keymap.set("n", "<leader>td", function()
   local on = not vim.diagnostic.config().virtual_text
   vim.diagnostic.config({ virtual_text = on })
-  vim.notify("Inline diagnostics " .. (on and "on" or "off"))
+  vim.notify("Inline diagnostic text " .. (on and "on" or "off"))
 end, { desc = "Toggle inline diagnostic text" })
 
 
