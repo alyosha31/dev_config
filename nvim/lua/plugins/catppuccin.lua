@@ -12,6 +12,16 @@ return {
 		-- shows through; a painted #1E1E2E would be an opaque cell colour.
 		transparent_background = true,
 		float = { transparent = false, solid = false },
+		-- Diagnostic squiggles (red for errors, yellow for warnings) rather
+		-- than catppuccin's default straight underline.
+		lsp_styles = {
+			underlines = {
+				errors = { "undercurl" },
+				warnings = { "undercurl" },
+				information = { "underline" },
+				hints = { "underline" },
+			},
+		},
 		integrations = {
 			blink_cmp = true,
 			diffview = true,
