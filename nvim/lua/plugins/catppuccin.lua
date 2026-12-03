@@ -15,7 +15,11 @@ return {
 		integrations = {
 			blink_cmp = true,
 			diffview = true,
-			gitsigns = true,
+			-- Its transparent variant fills changed words with a solid colour
+			-- and turns their text near-black, unlike every other diff colour
+			-- here. transparent = false gives catppuccin's other variant: a dark
+			-- tint, with the syntax colours kept.
+			gitsigns = { enabled = true, transparent = false },
 			markview = true,
 			mason = true,
 			native_lsp = { enabled = true },

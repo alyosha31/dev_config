@@ -46,19 +46,17 @@ and treesitter are intact.
 | `<leader>gQ` | Every hunk in the repo into the quickfix list |
 | `dih` `yah` `vih` | Hunk as a text object |
 
-`<leader>gB` is the review mode: give it a revision (it pre-fills your branch
-base) and the diff against it shows as signs across your real files. `]h`,
-`<leader>gp` and `<leader>gQ` then walk a whole branch's changes without ever
-opening a diff split. Empty input resets to the index.
+`<leader>gB` is the review mode: give it a revision (it fills in the commit
+your branch started from) and the diff against it shows as signs across your
+real files. `]h`, `<leader>gp` and `<leader>gQ` then walk a whole branch's
+changes without ever opening a diff split. Empty input resets to the index.
 
-`<leader>gi` draws that diff in the buffer instead of the gutter: line
-backgrounds for what changed, brighter word-level highlights inside them, and
-the removed lines put back as red virtual lines where they used to be. With no
-base set it compares against `HEAD~1`; with one set by `<leader>gB` it follows
-that instead, and toggling off restores whatever base you had. It's a real
-buffer the whole time, so `gd`, `gr` and folds keep working. `<leader>gI` is
-the same view against the index, so it shows only what you haven't staged,
-whatever base is set.
+`<leader>gi` paints the changes the signs mark onto the lines themselves: a
+background on each changed line and brighter highlights on the words that
+changed. It compares against whatever the signs do, which is your unstaged
+changes unless `<leader>gB` set a revision. On a file with nothing unstaged it
+has nothing to show, so to see the last commit, set `<leader>gB` to `HEAD~1`
+first. Removed lines aren't drawn; `<leader>gP` on a hunk shows them.
 
 ## Blame
 
