@@ -169,6 +169,9 @@ map("n", "<leader>ds", "<cmd>Telescope lsp_document_symbols<CR>", { desc = "Docu
 map("n", "<leader>dm", function()
   require("telescope.builtin").lsp_document_symbols({ symbols = { "method", "function" } })
 end, { desc = "Document methods/functions" })
+map("n", "<leader>dc", function()
+  require("telescope.builtin").lsp_document_symbols({ symbols = { "class" } })
+end, { desc = "Document classes" })
 map("n", "<leader>ws", "<cmd>Telescope lsp_workspace_symbols<CR>", { desc = "Workspace symbols" })
 
 -- file ops
