@@ -54,6 +54,11 @@ return {
 				GitDiffAddedText = { bg = added_text, bold = true },
 				GitDiffRemoved = { bg = removed },
 				GitDiffRemovedText = { bg = removed_text, bold = true },
+				-- The same tints without bold, for gitsigns' changed words. There
+				-- they sit inside whole red and green lines, where bold made the
+				-- scattered matches on a rewritten line shout.
+				GitDiffAddedWord = { bg = added_text },
+				GitDiffRemovedWord = { bg = removed_text },
 				GitDiffFiller = { fg = C.surface1 },
 
 				-- Vim's diff mode is per-window: DiffAdd means "this line isn't
@@ -66,7 +71,26 @@ return {
 				DiffText = { bg = blend(C.yellow, C.crust, 0.35), bold = true },
 				DiffDelete = { link = "GitDiffFiller" },
 
-				-- gitsigns keeps catppuccin's own colours: no GitSigns* overrides.
+				-- gitsigns: the same red and green as diffview. Left alone,
+				-- catppuccin links these to the side-neutral Diff* groups above,
+				-- so removed lines came out as grey text, changed lines
+				-- yellow-grey and changed words navy. A changed line is the new
+				-- side of a change, so it is green like an added one; the old
+				-- side, drawn by <leader>gi and the previews, is red.
+				GitSignsAddLn = { link = "GitDiffAdded" },
+				GitSignsChangeLn = { link = "GitDiffAdded" },
+				GitSignsAddPreview = { link = "GitDiffAdded" },
+				GitSignsDeletePreview = { link = "GitDiffRemoved" },
+				GitSignsDeleteVirtLn = { link = "GitDiffRemoved" },
+				GitSignsAddInline = { link = "GitDiffAddedWord" },
+				GitSignsChangeInline = { link = "GitDiffAddedWord" },
+				GitSignsDeleteInline = { link = "GitDiffRemovedWord" },
+				GitSignsAddLnInline = { link = "GitDiffAddedWord" },
+				GitSignsChangeLnInline = { link = "GitDiffAddedWord" },
+				GitSignsDeleteLnInline = { link = "GitDiffRemovedWord" },
+				GitSignsAddVirtLnInline = { link = "GitDiffAddedWord" },
+				GitSignsChangeVirtLnInline = { link = "GitDiffAddedWord" },
+				GitSignsDeleteVirtLnInline = { link = "GitDiffRemovedWord" },
 			}
 		end,
 	},
