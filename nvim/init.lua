@@ -134,11 +134,14 @@ vim.lsp.config("*", {
 -- told about one found further up. Diagnostics stop at what Pyright's
 -- typeCheckingMode = "off" showed, missing imports and undefined names:
 -- dynamic ORM attributes would make the full rule set mostly noise.
+-- With no .venv, leave environment out: an empty table goes to ty as a JSON
+-- list, which it rejects.
+local venv_python = get_python_path()
 vim.lsp.config("ty", {
   settings = {
     ty = {
       configuration = {
-        environment = { python = get_python_path() },
+        environment = venv_python and { python = venv_python } or nil,
         rules = {
           all = "ignore",
           ["unresolved-import"] = "warn",
