@@ -50,7 +50,7 @@ background-image = ~/dev_config/ghostty/backgrounds/midnight-highway-fast-vignet
 # background-image = ~/dev_config/ghostty/backgrounds/civic-overlook.png
 # background-image = ~/dev_config/ghostty/backgrounds/neon-tokyo.png
 # background-image = ~/dev_config/ghostty/backgrounds/neon-tokyo-dim.png
-background-image-opacity = 0.15
+background-image-opacity = 0.10
 background-image-fit = cover
 
 # Tabs live in the titlebar, at the top.

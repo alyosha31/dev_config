@@ -30,7 +30,7 @@ and treesitter are intact.
 | Key | Does |
 | --- | --- |
 | `]h` / `[h` | Next / previous hunk |
-| `<leader>gi` | Highlight the changed lines and words in the file (plain gitsigns, same changes as the signs). Toggles |
+| `<leader>gi` | Show the file as a diff in place: removed lines in red above the green ones that replaced them. Toggles |
 | `<leader>gp` | Preview the hunk in a float |
 | `<leader>gP` | Preview one hunk inline, without turning the whole mode on |
 | `<leader>gs` | Stage the hunk — in visual mode, only the selected lines |
@@ -47,19 +47,19 @@ and treesitter are intact.
 | `<leader>gQ` | Every hunk in the repo into the quickfix list |
 | `dih` `yah` `vih` | Hunk as a text object |
 
-`<leader>gB` is the review mode: give it a revision (it pre-fills your branch
-base) and the diff against it shows as signs across your real files. `]h`,
-`<leader>gp` and `<leader>gQ` then walk a whole branch's changes without ever
-opening a diff split. Empty input resets to the index.
+`<leader>gB` is the review mode: give it a revision (it fills in the commit
+your branch started from) and the diff against it shows as signs across your
+real files. `]h`, `<leader>gp` and `<leader>gQ` then walk a whole branch's
+changes without ever opening a diff split. Empty input resets to the index.
 
-`<leader>gi` draws that diff in the buffer instead of the gutter: line
-backgrounds for what changed, brighter word-level highlights inside them, and
-the removed lines put back as red virtual lines where they used to be. With no
-base set it compares against `HEAD~1`; with one set by `<leader>gB` it follows
-that instead, and toggling off restores whatever base you had. It's a real
-buffer the whole time, so `gd`, `gr` and folds keep working. `<leader>gI` is
-the same view against the index, so it shows only what you haven't staged,
-whatever base is set.
+`<leader>gi` turns the file into a unified diff without leaving it: each
+removed line is drawn in red, with its old line number, above the green lines
+that replaced it, and the words that changed are picked out on both. The code
+is still the real file, so `gd`, `gr` and editing all work. It compares against
+whatever the signs do, which is your unstaged changes unless `<leader>gB` set a
+revision, and follows `<leader>gB` while open. On a file with nothing unstaged
+it has nothing to show, so to see the last commit, set `<leader>gB` to `HEAD~1`
+first. Press it again to close; switching buffers closes it too.
 
 ## Blame
 

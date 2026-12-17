@@ -96,13 +96,14 @@ map({ "o", "x" }, "ah", "<cmd>Gitsigns select_hunk<CR>", { desc = "Around hunk" 
 map("n", "]h", "<cmd>Gitsigns nav_hunk next<CR>", { desc = "Next Git hunk" })
 map("n", "[h", "<cmd>Gitsigns nav_hunk prev<CR>", { desc = "Previous Git hunk" })
 
--- Plain gitsigns: highlight the changed lines and words in the file. It shows
--- the same changes the signs do, which are `git diff`'s unless <leader>gB set
--- another base. Removed lines: <leader>gP on the hunk.
+-- The file as a unified diff, in place: each removed line drawn in red, with
+-- its old line number, above the green lines that replaced it, and the words
+-- that changed picked out on both. It diffs against what the signs do, which
+-- is `git diff`'s unless <leader>gB set another base, and follows a base
+-- change while it is open. Press again to close; switching buffers closes it.
 map("n", "<leader>gi", function()
-  local gs = require("gitsigns")
-  gs.toggle_word_diff(gs.toggle_linehl())
-end, { desc = "Toggle changed-line highlights" })
+  require("gitsigns").diffthis(nil, { unified = true })
+end, { desc = "Toggle inline diff: removed and added lines" })
 
 -- One hunk, inline, without turning the whole mode on.
 map("n", "<leader>gP", "<cmd>Gitsigns preview_hunk_inline<CR>", { desc = "Preview hunk inline" })
@@ -169,6 +170,9 @@ map("n", "<leader>ds", "<cmd>Telescope lsp_document_symbols<CR>", { desc = "Docu
 map("n", "<leader>dm", function()
   require("telescope.builtin").lsp_document_symbols({ symbols = { "method", "function" } })
 end, { desc = "Document methods/functions" })
+map("n", "<leader>dc", function()
+  require("telescope.builtin").lsp_document_symbols({ symbols = { "class" } })
+end, { desc = "Document classes" })
 map("n", "<leader>ws", "<cmd>Telescope lsp_workspace_symbols<CR>", { desc = "Workspace symbols" })
 
 -- file ops
@@ -255,4 +259,6 @@ map("n", "<leader>lr", vim.lsp.buf.rename, { desc = "Rename symbol" })
 map("n", "<leader>la", vim.lsp.buf.code_action, { desc = "Code action" })
 map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
 map("n", "gr", "<cmd>Telescope lsp_references<CR>", { desc = "References" })
+map("n", "<leader>ci", "<cmd>Telescope lsp_incoming_calls<CR>", { desc = "Calls in: who calls this" })
+map("n", "<leader>co", "<cmd>Telescope lsp_outgoing_calls<CR>", { desc = "Calls out: what this calls" })
 map("n", "K", vim.lsp.buf.hover, { desc = "Hover docs" })

@@ -1,12 +1,12 @@
 """Model-aware navigation for the Fulfil codebase, driven by init.lua next to it.
 
-Pyright can't see through Fulfil's ORM: `Pool().get("sale.line")` hands back a
-class it knows nothing about, and `self.party` reads as the Many2One field
-object rather than the record it returns. So this keeps its own index of every
-model -- its `__name__`, fields and methods, parsed with `ast` -- and works out
-which model an expression holds by following pool lookups, ORM calls, loops and
-relational fields. It only guesses from a variable's name when nothing else is
-known, and says so.
+The language server can't see through Fulfil's ORM: `Pool().get("sale.line")`
+hands back a class it knows nothing about, and `self.party` reads as the
+Many2One field object rather than the record it returns. So this keeps its own
+index of every model -- its `__name__`, fields and methods, parsed with `ast` --
+and works out which model an expression holds by following pool lookups, ORM
+calls, loops and relational fields. It only guesses from a variable's name
+when nothing else is known, and says so.
 
     nav.py resolve ROOT CACHE_DIR FILE LINE COL {model,member}   (buffer on stdin)
     nav.py goto ROOT CACHE_DIR MODEL

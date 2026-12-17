@@ -102,6 +102,8 @@ require("theme")
 -- =========================================
 local capabilities = require("blink.cmp").get_lsp_capabilities()
 
+-- The nearest .venv at or above the working directory, so a worktree finds the
+-- venv its main checkout shares from a parent directory. nil when there is none.
 local function get_python_path()
   local dir = vim.fn.getcwd()
 
@@ -119,8 +121,6 @@ local function get_python_path()
 
     dir = parent
   end
-
-  return "python3"
 end
 
 -- shared capabilities for all servers
@@ -128,14 +128,22 @@ vim.lsp.config("*", {
   capabilities = capabilities,
 })
 
-vim.lsp.config("pyright", {
+-- Python: ty rather than Pyright. On a large codebase Pyright grew to about
+-- 3 GB per editor; ty stays around 300 MB and answers references and call
+-- hierarchy faster. ty only looks in the project root for a .venv, so it is
+-- told about one found further up. Diagnostics stop at what Pyright's
+-- typeCheckingMode = "off" showed, missing imports and undefined names:
+-- dynamic ORM attributes would make the full rule set mostly noise.
+vim.lsp.config("ty", {
   settings = {
-    python = {
-      pythonPath = get_python_path(),
-      analysis = {
-        typeCheckingMode = "off",
-        autoSearchPaths = true,
-        useLibraryCodeForTypes = true,
+    ty = {
+      configuration = {
+        environment = { python = get_python_path() },
+        rules = {
+          all = "ignore",
+          ["unresolved-import"] = "warn",
+          ["unresolved-reference"] = "warn",
+        },
       },
     },
   },
@@ -167,7 +175,7 @@ vim.lsp.config("lua_ls", {
 })
 
 vim.lsp.enable({
-  "pyright",
+  "ty",
   "clangd",
   "gopls",
   "ts_ls",

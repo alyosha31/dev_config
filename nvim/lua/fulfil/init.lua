@@ -1,8 +1,8 @@
 -- Model-aware navigation for the Fulfil codebase.
 --
--- Pyright can't see through Fulfil's ORM: `gd` on a record stops at
--- `SaleLine = Pool().get("sale.line")`, and `grt` on `self.party` lands in the
--- Many2One field class. These follow the ORM instead. nav.py, next to this
+-- The language server can't see through Fulfil's ORM: `gd` on a record stops
+-- at `SaleLine = Pool().get("sale.line")`, and `grt` on `self.party` lands in
+-- the Many2One field class. These follow the ORM instead. nav.py, next to this
 -- file, indexes every model's __name__, fields and methods and does the
 -- working out; this side only sends it the buffer and the cursor.
 --
