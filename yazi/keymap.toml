@@ -2,7 +2,10 @@
 # clears a selection, visual mode or a filter, and does nothing otherwise.
 # Only the file list changes: Esc still cancels the rename and search inputs
 # and the help menu, which have their own keymaps. Ctrl-c and q still quit.
+# Ctrl-[ gets its own entry: Yazi turns on the kitty keyboard protocol, under
+# which Ghostty and Kitty report Ctrl-[ as itself rather than as Esc.
 [mgr]
 prepend_keymap = [
 	{ on = "<Esc>", run = "quit", desc = "Quit" },
+	{ on = "<C-[>", run = "quit", desc = "Quit" },
 ]
