@@ -96,52 +96,28 @@ map({ "o", "x" }, "ah", "<cmd>Gitsigns select_hunk<CR>", { desc = "Around hunk" 
 map("n", "]h", "<cmd>Gitsigns nav_hunk next<CR>", { desc = "Next Git hunk" })
 map("n", "[h", "<cmd>Gitsigns nav_hunk prev<CR>", { desc = "Previous Git hunk" })
 
--- Draw the diff in the file itself: changed lines get a green background, the
--- changed words within them a brighter green, and removed lines appear in
--- place as red virtual lines. Compares against whatever base is set, falling
--- back to the previous commit, and restores that base when toggled off.
-local inline_diff = { on = false, base = nil }
-
--- `target` nil means the index, so the diff is only the unstaged changes.
-local function toggle_inline_diff(target)
-  local gs = require("gitsigns")
-
-  inline_diff.on = not inline_diff.on
-
-  if inline_diff.on then
-    inline_diff.base = require("gitsigns.config").config.base
-    gs.change_base(target, true)
-  else
-    gs.change_base(inline_diff.base, true)
-  end
-
-  gs.toggle_linehl(inline_diff.on)
-  gs.toggle_word_diff(inline_diff.on)
-  gs.toggle_deleted(inline_diff.on)
-
-  vim.notify("inline diff " .. (inline_diff.on and ("vs " .. (target or "index")) or "off"))
-end
-
+-- The file as a unified diff, in place: each removed line drawn in red, with
+-- its old line number, above the green lines that replaced it, and the words
+-- that changed picked out on both. It diffs against what the signs do, which
+-- is `git diff`'s unless <leader>gB set another base, and follows a base
+-- change while it is open. Press again to close; switching buffers closes it.
 map("n", "<leader>gi", function()
-  toggle_inline_diff(require("gitsigns.config").config.base or "HEAD~1")
-end, { desc = "Toggle inline diff in the file" })
-
-map("n", "<leader>gI", function()
-  toggle_inline_diff(nil)
-end, { desc = "Toggle inline diff of unstaged changes" })
+  require("gitsigns").diffthis(nil, { unified = true })
+end, { desc = "Toggle inline diff: removed and added lines" })
 
 -- One hunk, inline, without turning the whole mode on.
 map("n", "<leader>gP", "<cmd>Gitsigns preview_hunk_inline<CR>", { desc = "Preview hunk inline" })
 
 -- Review a commit or a whole branch inside the real files: point gitsigns at
 -- another revision and its changes show as signs in the buffer on disk, where
--- gd/gr and treesitter still work. Empty input resets to the index.
+-- gd/gr and treesitter still work. It fills in the commit this branch started
+-- from, so Enter shows the branch's own work; empty input resets to the index.
 map("n", "<leader>gB", function()
   local gs = require("gitsigns")
 
   vim.ui.input({
     prompt = "Gitsigns diff base (empty resets to index): ",
-    default = require("util.git").base_rev() or "HEAD~1",
+    default = require("util.git").branch_start() or "HEAD~1",
   }, function(rev)
     if rev == nil then
       return
@@ -182,10 +158,20 @@ map("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "Live grep" })
 map("n", "<leader>fb", "<cmd>Telescope buffers<CR>", { desc = "Buffers" })
 map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "Help tags" })
 map("n", "<leader>fq", "<cmd>QfList<CR>", { desc = "Saved quickfix lists" })
+-- Neovim's own ]q and [q, but printing each stop's note as they move.
+map("n", "]q", function()
+  require("util.qflists").step("cnext")
+end, { desc = "Next quickfix stop" })
+map("n", "[q", function()
+  require("util.qflists").step("cprevious")
+end, { desc = "Previous quickfix stop" })
 map("n", "<leader>ds", "<cmd>Telescope lsp_document_symbols<CR>", { desc = "Document symbols" })
 map("n", "<leader>dm", function()
   require("telescope.builtin").lsp_document_symbols({ symbols = { "method", "function" } })
 end, { desc = "Document methods/functions" })
+map("n", "<leader>dc", function()
+  require("telescope.builtin").lsp_document_symbols({ symbols = { "class" } })
+end, { desc = "Document classes" })
 map("n", "<leader>ws", "<cmd>Telescope lsp_workspace_symbols<CR>", { desc = "Workspace symbols" })
 
 -- file ops
@@ -272,4 +258,6 @@ map("n", "<leader>lr", vim.lsp.buf.rename, { desc = "Rename symbol" })
 map("n", "<leader>la", vim.lsp.buf.code_action, { desc = "Code action" })
 map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
 map("n", "gr", "<cmd>Telescope lsp_references<CR>", { desc = "References" })
+map("n", "<leader>ci", "<cmd>Telescope lsp_incoming_calls<CR>", { desc = "Calls in: who calls this" })
+map("n", "<leader>co", "<cmd>Telescope lsp_outgoing_calls<CR>", { desc = "Calls out: what this calls" })
 map("n", "K", vim.lsp.buf.hover, { desc = "Hover docs" })
